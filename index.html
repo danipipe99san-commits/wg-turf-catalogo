@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catálogo de productos y servicios para campos de golf | WG Turf Services</title>
+<meta name="description" content="Riego Hunter, maquinaria, repuestos y servicios agronómicos para campos de golf. Compare, arme su lista y pida la cotización por WhatsApp.">
+<meta name="robots" content="noindex"><!-- quitar al publicar en el dominio final -->
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="Catálogo WG Turf Services">
+<meta property="og:description" content="Arme su lista de productos y servicios para el campo de golf y pida la cotización por WhatsApp.">
+<meta property="og:image" content="https://danipipe99san-commits.github.io/wg-turf-catalogo/img/hero.jpg">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="skip" href="#catalogo">Ir al catálogo</a>
+<header class="top"><div class="wrap">
+  <a href="https://wgturf.com/" aria-label="WG Turf Services, sitio principal"><img src="img/logo.png" alt="WG Turf Services" class="logo"></a>
+  <nav aria-label="Principal"><a href="#soluciones">Soluciones</a><a href="#catalogo">Catálogo</a><a href="#proyectos">Proyectos</a><a href="https://wgturf.com/nosotros/">Nosotros</a></nav>
+  <button class="btn" data-lista>Mi lista <span class="num" data-num>0</span></button>
+</div></header>
+
+<main>
+<section class="hero"><img src="img/hero.jpg" alt="Campo de golf rodeado de árboles, con montañas al fondo" fetchpriority="high">
+  <div class="wrap"><h1>Todo para su campo de golf, en una sola lista</h1>
+  <p>Riego Hunter, maquinaria, repuestos y servicio agronómico. Elija lo que necesita y pida la cotización por WhatsApp.</p>
+  <div class="acts"><a class="btn big" href="#catalogo">Ver catálogo</a><a class="btn big claro" href="WG-Turf-Catalogo.pdf" download>Descargar PDF</a></div></div>
+</section>
+
+<section id="soluciones"><div class="wrap">
+  <h2>¿Qué quiere resolver?</h2><p class="sub">Empiece por el problema. Cada grupo reúne lo que se complementa.</p>
+  <div class="packs" id="packs"></div>
+</div></section>
+
+<section id="catalogo" class="gris"><div class="wrap">
+  <h2>Catálogo</h2>
+  <div class="filtros"><div class="chips" id="chips" role="group" aria-label="Categorías"></div>
+  <label class="busca"><span class="vh">Buscar en el catálogo</span><input id="q" type="search" placeholder="Buscar: filtro, riego, green"></label></div>
+  <p class="cuenta" id="cuenta" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section><div class="wrap pasos">
+  <h2>Cómo pedir</h2>
+  <ol><li><h3>Arme su lista</h3><p>Agregue productos y servicios. La lista se guarda en este dispositivo.</p></li>
+  <li><h3>Complete los datos</h3><p>Marca, modelo o número de hoyos, solo si los tiene a mano.</p></li>
+  <li><h3>Envíela por WhatsApp</h3><p>El mensaje llega ordenado y un asesor le responde con la cotización.</p></li></ol>
+</div></section>
+
+<section id="proyectos" class="gris"><div class="wrap">
+  <h2>Proyectos que nos respaldan</h2>
+  <dl class="cifras"><div><dt>años de experiencia de nuestro personal</dt><dd>+20</dd></div><div><dt>proyectos realizados</dt><dd>+15</dd></div><div><dt>clientes satisfechos</dt><dd>+20</dd></div></dl>
+  <div class="proy" id="proy"></div>
+  <a class="link" href="https://wgturf.com/proyectos/">Ver los proyectos en wgturf.com</a>
+</div></section>
+
+<section class="cierre"><div class="wrap"><h2>¿No sabe qué necesita su campo?</h2>
+  <p>Cuéntenos qué está pasando y le ayudamos a elegir.</p>
+  <a class="btn big claro" target="_blank" rel="noopener" href="https://wa.me/573145040830?text=Hola%2C%20necesito%20ayuda%20para%20elegir%20un%20producto%20o%20servicio%20para%20mi%20campo.">Hablar con un asesor</a></div></section>
+</main>
+
+<footer><div class="wrap">
+  <img src="img/logo.png" alt="WG Turf Services" class="logo" loading="lazy">
+  <div><a href="https://wgturf.com/">Inicio</a><a href="https://wgturf.com/servicios/">Servicios</a><a href="https://wgturf.com/noticias/">Noticias</a><a href="https://wgturf.com/contacto/">Contacto</a><a href="https://wgturf.com/politica-de-tratamiento-de-datos-personales/">Tratamiento de datos</a></div>
+  <div><a href="tel:+573214357354">+57 321 435 7354</a><a href="mailto:info@wgturf.com">info@wgturf.com</a></div>
+</div></footer>
+
+<div class="barra" id="barra" hidden><button class="btn big" data-lista><span>Ver mi lista (<span data-num>0</span>)</span></button></div>
+<dialog id="ficha" aria-labelledby="ft"></dialog>
+<dialog id="lista" aria-labelledby="lt"></dialog>
+<div class="aviso" id="aviso" role="status"></div>
+<script src="datos.js"></script><script src="app.js"></script>
+</body></html>
