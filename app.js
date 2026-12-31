@@ -91,7 +91,7 @@ $("#lista").addEventListener("input",e=>{const s=e.target.dataset;if(s.c){const[
 $("#ficha").addEventListener("close",()=>{ab=null;if(location.hash.startsWith("#p-"))history.replaceState(null,"",location.pathname+location.search)});
 $("#q").addEventListener("input",pintar);
 addEventListener("resize",()=>document.body.classList.toggle("con",!$("#barra").hidden&&innerWidth<=640));
-async function tour(){try{(await import("./recorrido.js")).abrir()}catch(e){console.error(e);$("#tour").close();aviso("Este dispositivo no pudo abrir el recorrido")}}
+async function tour(){try{(await import("./recorrido.js?v=8")).abrir()}catch(e){console.error(e);$("#tour").close();aviso("Este dispositivo no pudo abrir el recorrido")}}
 const ruta=()=>{if(location.hash==="#campo")return tour();if(location.hash.startsWith("#p-"))ficha(location.hash.slice(3))};addEventListener("hashchange",ruta);
 
 $("#chips").innerHTML=["Todo",...CATS].map(c=>`<button type="button" data-cat="${c}">${c}</button>`).join("");

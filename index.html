@@ -13,7 +13,7 @@
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css?v=3">
+<link rel="stylesheet" href="estilo.css?v=6">
 </head>
 <body>
 <a class="skip" href="#catalogo">Ir al catálogo</a>
@@ -30,9 +30,9 @@
   <div class="acts"><a class="btn big" href="#catalogo">Ver catálogo</a><a class="btn big claro" href="WG-Turf-Catalogo.pdf" download>Descargar PDF</a></div></div>
 </section>
 
-<section id="recorrido" class="rec"><img src="img/recorrido.jpg" alt="Campo de golf con aspersores en funcionamiento y una turbina Hunter junto al lago" loading="lazy">
-  <div class="wrap"><h2>Recorra un campo de golf y vea cada producto en su lugar</h2>
-  <p>Tres paradas en 360°: diagnóstico, riego y corte. Mire alrededor, toque un producto y agréguelo a su lista.</p>
+<section id="recorrido" class="rec"><img src="img/recorrido.jpg?v=2" alt="Campo de golf en 3D con un dron sobre el césped, aspersores regando y una cortadora" loading="lazy">
+  <div class="wrap"><h2>Camine por un campo de golf y pruebe cada producto</h2>
+  <p>Vuele el dron, prenda los aspersores y maneje la cortadora. El campo cambia con lo que usted hace.</p>
   <button type="button" class="btn big" data-tour>Entrar al campo</button></div>
 </section>
 
@@ -72,21 +72,22 @@
   <img src="img/logo.png" alt="WG Turf Services" class="logo" loading="lazy">
   <div><a href="https://wgturf.com/">Inicio</a><a href="https://wgturf.com/servicios/">Servicios</a><a href="https://wgturf.com/noticias/">Noticias</a><a href="https://wgturf.com/contacto/">Contacto</a><a href="https://wgturf.com/politica-de-tratamiento-de-datos-personales/">Tratamiento de datos</a></div>
   <div><a href="tel:+573214357354">+57 321 435 7354</a><a href="mailto:info@wgturf.com">info@wgturf.com</a></div>
-<p class="cred">Panoramas del recorrido: <a href="https://polyhaven.com">Poly Haven</a> (CC0).</p></div></footer>
+<p class="cred">Cielo del recorrido: <a href="https://polyhaven.com">Poly Haven</a> (CC0).</p></div></footer>
 
 <div class="barra" id="barra" hidden><button class="btn big" data-lista><span>Ver mi lista (<span data-num>0</span>)</span></button></div>
 <dialog id="tour" aria-label="Recorrido por el campo de golf">
   <div class="lienzo"><canvas></canvas></div>
   <div class="etiquetas"></div>
-  <div class="arriba"><div class="paradas" role="group" aria-label="Paradas"><button type="button" data-ir="0">Diagnóstico</button><button type="button" data-ir="1">Riego</button><button type="button" data-ir="2">Corte</button></div>
+  <div class="arriba"><div class="paradas" role="group" aria-label="Lugares del campo"></div>
     <button type="button" class="btn" data-lista>Mi lista <span class="num" data-num>0</span></button><button type="button" class="x" data-cerrar aria-label="Salir del recorrido"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button></div>
-  <p class="guia">Arrastre para mirar alrededor</p>
-  <div class="carga" role="status">Cargando el campo</div>
-  <div class="fallo" hidden><p>No se pudo cargar esta parada.</p><button type="button" class="btn" data-ir="0">Intentar de nuevo</button></div>
-  <div class="abajo"><div><h2 data-h></h2><p data-d></p></div><div class="ctl"><button type="button" data-capa aria-pressed="true"></button><button type="button" data-giro aria-pressed="false" hidden>Mover con el teléfono</button></div><small><span data-cuenta></span>. Simulación ilustrativa.</small></div>
+  <p class="guia"></p>
+  <div class="carga" role="status">Preparando el campo</div>
+  <div class="mando" aria-hidden="true" hidden><i></i></div>
+  <div class="abajo"><div class="tx" aria-live="polite"><h2 data-h></h2><p data-d></p></div><div class="ctl"></div><div class="prod"></div>
+    <dl class="estado"><div><dt>Riego</dt><dd><i data-agua></i></dd></div><div><dt>Corte</dt><dd><i data-corte></i></dd></div></dl></div>
 </dialog>
 <dialog id="ficha" aria-labelledby="ft"></dialog>
 <dialog id="lista" aria-labelledby="lt"></dialog>
 <div class="aviso" id="aviso" role="status"></div>
-<script src="datos.js?v=3"></script><script src="app.js?v=3"></script>
+<script src="datos.js?v=4"></script><script src="app.js?v=5"></script>
 </body></html>
