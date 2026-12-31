@@ -67,6 +67,7 @@ document.addEventListener("click",async e=>{
   else if("cerrar" in s)b.closest("dialog").close();
   else if("limpiar" in s){cat="Todo";$("#q").value="";pintar()}
   else if(s.cat){cat=s.cat;pintar()}
+  else if("tour" in s)tour();
   else if("mail" in s)enviar("mail");
   else if("comp" in s){const i=por(ab),url=location.href;if(navigator.share)navigator.share({title:i.n,text:i.t,url}).catch(()=>{});else try{await navigator.clipboard.writeText(url);b.textContent="Enlace copiado"}catch{b.textContent="Copie el enlace del navegador"}}
 });
@@ -75,7 +76,8 @@ $("#lista").addEventListener("input",e=>{const s=e.target.dataset;if(s.c){const[
 $("#ficha").addEventListener("close",()=>{ab=null;if(location.hash.startsWith("#p-"))history.replaceState(null,"",location.pathname+location.search)});
 $("#q").addEventListener("input",pintar);
 addEventListener("resize",()=>document.body.classList.toggle("con",!$("#barra").hidden&&innerWidth<=640));
-const ruta=()=>{if(location.hash.startsWith("#p-"))ficha(location.hash.slice(3))};addEventListener("hashchange",ruta);
+async function tour(){try{(await import("./recorrido.js")).abrir()}catch(e){console.error(e);$("#tour").close();aviso("Este dispositivo no pudo abrir el recorrido")}}
+const ruta=()=>{if(location.hash==="#campo")return tour();if(location.hash.startsWith("#p-"))ficha(location.hash.slice(3))};addEventListener("hashchange",ruta);
 
 $("#chips").innerHTML=["Todo",...CATS].map(c=>`<button type="button" data-cat="${c}">${c}</button>`).join("");
 $("#packs").innerHTML=PACKS.map((p,k)=>`<article class="pack"><img src="img/${p.img}.jpg" alt="" loading="lazy"><h3>${p.n}</h3><p>${p.d}</p><ul>${p.ids.map(i=>`<li><button type="button" data-ver="${i}">${por(i).n}</button></li>`).join("")}</ul><button type="button" class="btn linea" data-pack="${k}"></button></article>`).join("");

@@ -19,7 +19,7 @@
 <a class="skip" href="#catalogo">Ir al catálogo</a>
 <header class="top"><div class="wrap">
   <a href="https://wgturf.com/" aria-label="WG Turf Services, sitio principal"><img src="img/logo.png" alt="WG Turf Services" class="logo"></a>
-  <nav aria-label="Principal"><a href="#soluciones">Soluciones</a><a href="#catalogo">Catálogo</a><a href="#proyectos">Proyectos</a><a href="https://wgturf.com/nosotros/">Nosotros</a></nav>
+  <nav aria-label="Principal"><a href="#recorrido">Recorrido</a><a href="#soluciones">Soluciones</a><a href="#catalogo">Catálogo</a><a href="#proyectos">Proyectos</a><a href="https://wgturf.com/nosotros/">Nosotros</a></nav>
   <button class="btn" data-lista>Mi lista <span class="num" data-num>0</span></button>
 </div></header>
 
@@ -28,6 +28,12 @@
   <div class="wrap"><h1>Todo para su campo de golf, en una sola lista</h1>
   <p>Riego Hunter, maquinaria, repuestos y servicio agronómico. Elija lo que necesita y pida la cotización por WhatsApp.</p>
   <div class="acts"><a class="btn big" href="#catalogo">Ver catálogo</a><a class="btn big claro" href="WG-Turf-Catalogo.pdf" download>Descargar PDF</a></div></div>
+</section>
+
+<section id="recorrido" class="rec"><img src="img/recorrido.jpg" alt="Campo de golf con aspersores en funcionamiento y una turbina Hunter junto al lago" loading="lazy">
+  <div class="wrap"><h2>Recorra un campo de golf y vea cada producto en su lugar</h2>
+  <p>Tres paradas en 360°: diagnóstico, riego y corte. Mire alrededor, toque un producto y agréguelo a su lista.</p>
+  <button type="button" class="btn big" data-tour>Entrar al campo</button></div>
 </section>
 
 <section id="soluciones"><div class="wrap">
@@ -66,9 +72,19 @@
   <img src="img/logo.png" alt="WG Turf Services" class="logo" loading="lazy">
   <div><a href="https://wgturf.com/">Inicio</a><a href="https://wgturf.com/servicios/">Servicios</a><a href="https://wgturf.com/noticias/">Noticias</a><a href="https://wgturf.com/contacto/">Contacto</a><a href="https://wgturf.com/politica-de-tratamiento-de-datos-personales/">Tratamiento de datos</a></div>
   <div><a href="tel:+573214357354">+57 321 435 7354</a><a href="mailto:info@wgturf.com">info@wgturf.com</a></div>
-</div></footer>
+<p class="cred">Panoramas del recorrido: <a href="https://polyhaven.com">Poly Haven</a> (CC0).</p></div></footer>
 
 <div class="barra" id="barra" hidden><button class="btn big" data-lista><span>Ver mi lista (<span data-num>0</span>)</span></button></div>
+<dialog id="tour" aria-label="Recorrido por el campo de golf">
+  <div class="lienzo"><canvas></canvas></div>
+  <div class="etiquetas"></div>
+  <div class="arriba"><div class="paradas" role="group" aria-label="Paradas"><button type="button" data-ir="0">Diagnóstico</button><button type="button" data-ir="1">Riego</button><button type="button" data-ir="2">Corte</button></div>
+    <button type="button" class="btn" data-lista>Mi lista <span class="num" data-num>0</span></button><button type="button" class="x" data-cerrar aria-label="Salir del recorrido"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button></div>
+  <p class="guia">Arrastre para mirar alrededor</p>
+  <div class="carga" role="status">Cargando el campo</div>
+  <div class="fallo" hidden><p>No se pudo cargar esta parada.</p><button type="button" class="btn" data-ir="0">Intentar de nuevo</button></div>
+  <div class="abajo"><div><h2 data-h></h2><p data-d></p></div><div class="ctl"><button type="button" data-capa aria-pressed="true"></button><button type="button" data-giro aria-pressed="false" hidden>Mover con el teléfono</button></div><small><span data-cuenta></span>. Simulación ilustrativa.</small></div>
+</dialog>
 <dialog id="ficha" aria-labelledby="ft"></dialog>
 <dialog id="lista" aria-labelledby="lt"></dialog>
 <div class="aviso" id="aviso" role="status"></div>
