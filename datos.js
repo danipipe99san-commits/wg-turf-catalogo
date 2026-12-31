@@ -124,6 +124,29 @@ const ITEMS=[
  no:["La causa no está clara: empiece por un análisis de laboratorio"],
  campos:["Tipo de obra","Ciudad del proyecto"],con:["lab","diseno","riego"]}
 ];
+// fotos de cada ficha: [archivo en img/, descripción para lectores de pantalla]
+const FOTOS={
+turbinas:[["turbinas","Interior de una turbina de golf Hunter"],["turbinas-2","Turbina Hunter instalada en obra, antes de cubrirla"]],
+pilot:[["pilot","Software Pilot en dos pantallas, con el mapa del campo"]],
+ihs:[["modulos","Módulos bidireccionales Hunter"],["turbinas","Turbina Hunter con los módulos en su compartimento"]],
+icdhp:[["icdhp","Herramienta ICDHP conectada a un aspersor"]],
+riego:[["riego","Aspersores en funcionamiento junto a un lago"],["riego-plano","Plano de diseño con el alcance de los aspersores"],["riego-2","Tubería y conexión de un aspersor en la zanja"]],
+nueva:[["nueva","Tractor John Deere con unidad de corte en un campo"],["nueva-2","Unidad de corte de cerca"]],
+reacond:[["reacond","Cortadora Toro sobre el césped"],["reacond-2","Cortadoras Toro en bodega"]],
+gestion:[["gestion","Tableta con los indicadores de mantenimiento"],["gestion-2","Dos teléfonos con las tareas y el historial de una máquina"],["gestion-3","Operador en una cortadora"]],
+cuchillas:[["cuchillas","Tres cuchillas de repuesto"]],
+molinetes:[["molinetes","Tres molinetes de repuesto"]],
+filtros:[["filtros","Filtros de combustible, aire y aceite"]],
+direccion:[["direccion","Agrónomo tomando datos en un green"],["direccion-2","Tableta con un informe agronómico"],["direccion-3","Operarios cortando un green al amanecer"]],
+salud:[["salud","Computador con el mapa de salud vegetal de un campo"],["salud-2","Dos teléfonos con la salinidad medida en los greens 06 y 03"]],
+lab:[["lab","Teléfono con muestras vistas al microscopio"],["lab-2","Microscopio de laboratorio con muestras"]],
+mantenimiento:[["mant","Dos operarios cortando un green"],["mant-2","Tractor trabajando el césped"],["mant-3","Operario con una cortadora manual al atardecer"],["mant-4","Vista aérea de un tractor en el campo"]],
+plan:[["plan","Tableta con el programa anual de mantenimiento"],["plan-2","Teléfono con las prácticas de greens"]],
+mapeo:[["mapeo","Dos teléfonos: vista satelital de un hoyo y el mapeo GPS"]],
+super:[["super","Equipo y maquinaria de WG Turf formados en el campo"],["super-2","Cortadora trabajando al amanecer"]],
+diseno:[["diseno","Plano de diseño de un campo de golf"],["diseno-2","Plano general de un proyecto con la tabla de hoyos"],["diseno-3","Boceto a mano de la remodelación de un green"]],
+obra:[["obra","Equipo revisando la construcción de un bunker"],["obra-2","Bunker con el revestimiento instalado"],["obra-3","Obreros en la adecuación del terreno"],["obra-4","Remodelación vista desde el aire"]]
+};
 const PACKS=[
 {n:"Mi corte no sale parejo",d:"Los repuestos que definen el corte y cuidan el motor.",img:"mant",ids:["cuchillas","molinetes","filtros"]},
 {n:"Quiero renovar el riego",d:"El sistema completo, desde el diseño hasta el control.",img:"riego",ids:["riego","turbinas","pilot"]},

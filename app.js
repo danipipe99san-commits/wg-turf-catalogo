@@ -9,12 +9,13 @@ try{const g=JSON.parse(localStorage.getItem(KEY));if(g&&g.items){for(const k in 
 const guardar=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 let cat="Todo",ab=null,tm;
 const aviso=t=>{const a=$("#aviso");a.textContent=t;a.classList.add("on");clearTimeout(tm);tm=setTimeout(()=>a.classList.remove("on"),2200)};
-const boton=(id,cl="")=>`<button type="button" class="btn ${cl} ${S.items[id]?"si":""}" data-add="${id}" aria-pressed="${!!S.items[id]}" aria-label="${S.items[id]?"Quitar de la lista":"Agregar a la lista"}: ${esc(por(id).n)}">${S.items[id]?"En su lista":"Agregar"}</button>`;
+const boton=(id,cl="")=>`<button type="button" class="btn ${cl} ${S.items[id]?"si":""}" data-add="${id}" aria-pressed="${!!S.items[id]}" aria-label="${S.items[id]?"Quitar de la lista":"Agregar a la lista"}: ${esc(por(id).n)}">${S.items[id]?"En su lista":cl.includes("big")?"Agregar a mi lista":"Agregar"}</button>`;
 
 function refrescar(){
   const n=Object.keys(S.items).length;$$("[data-num]").forEach(e=>e.textContent=n);
   $("#barra").hidden=!n;document.body.classList.toggle("con",!!n&&innerWidth<=640);
   $$("[data-add]").forEach(b=>{b.outerHTML=boton(b.dataset.add,b.classList.contains("big")?"big":"")});
+  $$("[data-tras]").forEach(b=>b.hidden=!S.items[b.dataset.tras]);
   $$("[data-pack]").forEach(b=>{const t=PACKS[b.dataset.pack].ids.every(i=>S.items[i]);b.textContent=t?"Ver mi lista":"Agregar los tres";});
 }
 function pintar(){
@@ -25,12 +26,24 @@ function pintar(){
    ||`<div class="vacio"><h3>No encontramos ese producto</h3><button type="button" class="btn" data-limpiar>Ver todo el catálogo</button></div>`;
   $$("#chips button").forEach(b=>b.setAttribute("aria-pressed",b.textContent===cat));
 }
+const actual=d=>{const c=d.querySelector(".cinta");return c.clientWidth?Math.round(c.scrollLeft/c.clientWidth):0};
+function marcar(d){const k=actual(d),u=d.querySelectorAll(".cinta img").length-1;d.querySelectorAll("[data-mini]").forEach((b,j)=>j===k?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current"));const a=d.querySelector(".izq"),s=d.querySelector(".der");if(a){a.classList.toggle("fin",k===0);s.classList.toggle("fin",k===u)}}
+function irFoto(d,k){const c=d.querySelector(".cinta");c.scrollTo({left:k*c.clientWidth,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
 function ficha(id){
   const i=por(id),d=$("#ficha");if(!i)return;ab=id;
   const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join("");
-  d.innerHTML=`<button type="button" class="x" data-cerrar aria-label="Cerrar">${X}</button><div class="cab"><img src="img/${i.img}.jpg" alt="${esc(i.n)}"><div class="tx"><small>${i.cat}</small><h2 id="ft">${esc(i.n)}</h2><p class="lead">${esc(i.t)}</p><p>${esc(i.q)}</p><div class="acts">${boton(id,"big")}<button type="button" class="btn big linea" data-comp>Compartir</button></div></div></div>
-  <div class="det"><div><h3>Ventajas</h3><ul>${li(i.v)}</ul></div><div><h3>Le conviene si</h3><ul>${li(i.si)}</ul></div><div class="no"><h3>Quizá no lo necesita si</h3><ul>${li(i.no)}</ul></div></div>
-  <div class="junto"><h3>Se complementa con</h3><div>${i.con.map(c=>`<button type="button" data-ver="${c}"><img src="img/${por(c).img}.jpg" alt="">${esc(por(c).n)}</button>`).join("")}</div></div>`;
+  const F=FOTOS[id],n=ITEMS.indexOf(i),m=F.length>1,ant=ITEMS[(n+ITEMS.length-1)%ITEMS.length],sig=ITEMS[(n+1)%ITEMS.length];
+  const fl=g=>`<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${g?"M7 3l6 6-6 6":"M11 3L5 9l6 6"}"/></svg>`;
+  d.innerHTML=`<div class="fbar"><span>${i.cat}</span><button type="button" class="texto" data-comp>Compartir</button><button type="button" class="x" data-cerrar aria-label="Cerrar">${X}</button></div>
+  <div class="cab"><div class="gal"><div class="vista"><div class="cinta" ${m?`tabindex="0" role="group" aria-label="Fotos de ${esc(i.n)}"`:""}>${F.map((f,k)=>`<img src="img/${f[0]}.jpg" alt="${esc(f[1])}" width="1200" height="900" ${k?'loading="lazy"':""}>`).join("")}</div>
+  ${m?`<button type="button" class="x fl izq" data-foto="-1" aria-label="Foto anterior">${fl(0)}</button><button type="button" class="x fl der" data-foto="1" aria-label="Foto siguiente">${fl(1)}</button>`:""}</div>
+  ${m?`<div class="minis">${F.map((f,k)=>`<button type="button" data-mini="${k}" aria-label="Ver foto ${k+1} de ${F.length}" ${k?"":'aria-current="true"'}><img src="img/${f[0]}.jpg" alt=""></button>`).join("")}</div>`:""}</div>
+  <div class="tx"><h2 id="ft">${esc(i.n)}</h2><p class="lead">${esc(i.t)}</p><p>${esc(i.q)}</p><ul class="vent">${li(i.v)}</ul>
+  <div class="acts">${boton(id,"big")}<button type="button" class="btn big linea" data-lista data-tras="${id}" ${S.items[id]?"":"hidden"}>Ver mi lista</button></div></div></div>
+  <div class="det"><h3>¿Es lo que su campo necesita?</h3><div><h4>Le conviene si</h4><ul>${li(i.si)}</ul></div><div class="no"><h4>Quizá no lo necesita si</h4><ul>${li(i.no)}</ul></div></div>
+  <div class="junto"><h3>Se complementa con</h3><div>${i.con.map(c=>`<article><img src="img/${por(c).img}.jpg" alt="" loading="lazy" width="1200" height="900"><h4><button type="button" data-ver="${c}">${esc(por(c).n)}</button></h4>${boton(c)}</article>`).join("")}</div></div>
+  <nav class="otros" aria-label="Otros productos"><button type="button" data-ver="${ant.id}"><small>Anterior</small>${esc(ant.n)}</button><button type="button" data-ver="${sig.id}"><small>Siguiente</small>${esc(sig.n)}</button></nav>`;
+  const ci=d.querySelector(".cinta");ci.scrollLeft=0;ci.addEventListener("scroll",()=>marcar(d),{passive:true});marcar(d);
   if(!d.open)d.showModal();d.scrollTop=0;
   if(location.hash!=="#p-"+id)history.replaceState(null,"","#p-"+id);
 }
@@ -61,7 +74,9 @@ document.addEventListener("click",async e=>{
   if(s.add){const id=s.add,dl=b.closest("dialog");if(S.items[id]){delete S.items[id];aviso("Quitado de su lista")}else{S.items[id]={};aviso("Agregado a su lista")}guardar();
     const z=dl||b.closest(".card");refrescar();z?.querySelector(`[data-add="${id}"]`)?.focus()}
   else if(s.pack){const ids=PACKS[s.pack].ids;if(ids.every(i=>S.items[i]))return lista();ids.forEach(i=>S.items[i]??={});guardar();refrescar();aviso("Agregados a su lista")}
-  else if(s.ver)ficha(s.ver);
+  else if(s.ver){ficha(s.ver);$("#ficha [data-cerrar]").focus({preventScroll:true})}
+  else if(s.mini)irFoto(b.closest("dialog"),+s.mini);
+  else if(s.foto){const d=b.closest("dialog");irFoto(d,actual(d)+ +s.foto)}
   else if("lista" in s)lista();
   else if(s.quitar){delete S.items[s.quitar];guardar();refrescar();lista();$("#lista [data-cerrar]").focus()}
   else if("cerrar" in s)b.closest("dialog").close();
